@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: any-auto-register
+    ports:
+      - "8000:8000"
+    environment:
+      AUTO_START_SOLVER: "false"
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
